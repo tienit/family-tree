@@ -9,26 +9,24 @@ _Cập nhật: 2026-11-27_
 - [x] Bước 6: quản lý thành viên (`/members`, chỉ admin): thêm/sửa/xóa kèm ảnh đại diện, gán cha/mẹ, quan hệ vợ chồng,
   `BranchEditor`, `MemberPool` + kéo thả, `ConfirmDialog`, `SelectField`, `dbErrors.ts`, trang `/demo/members`,
   nút "Sửa thông tin" từ trang cây (`?edit=id`). Build/lint/test (45/45) qua ngày 27/11
+- [x] Bước 7: cài đặt & phân quyền (`/settings`, chỉ admin, commit `98fa41f`): 3 tab `?tab=display|accounts|backup`
+  (hiển thị cây; duyệt/khóa/đổi vai trò/gắn tài khoản với người trong cây/gửi email đặt lại mật khẩu; sao lưu JSON),
+  trang `/reset-password`, `/demo/settings`. Không cần migration mới. **Chưa xem trên trình duyệt**
 
 ## Đang dở
-- [ ] Bước 7: Cài đặt & phân quyền — **code xong, CHƯA commit, chưa xem trên trình duyệt**
-  - `/settings` chỉ admin (menu "Cài đặt" ẩn với user thường), 3 tab qua `?tab=display|accounts|backup`:
-    - Hiển thị cây: tên dòng họ, chế độ xem mặc định, thu gọn nhánh xa, hiện ngày mất; "Khôi phục chuẩn" giữ nguyên tên dòng họ
-    - Tài khoản: duyệt / từ chối / khóa / mở khóa, đổi vai trò (có xác nhận), gắn tài khoản với người trong cây (`member_id`),
-      lọc theo trạng thái + tìm không dấu, phân trang 10 dòng, nút 🔑 gửi email đặt lại mật khẩu, khung "Chép link đăng ký"
-    - Sao lưu: tải file JSON (members, marriages, app_settings; không gồm ảnh và tài khoản)
-  - Trang `/reset-password` (mở từ email) + AuthProvider tự chuyển tới đó khi nhận sự kiện `PASSWORD_RECOVERY`
-  - `features/auth/formParts.tsx` (tách FormError, SubmitButton từ AuthPage), trang `/demo/settings` với tài khoản mẫu
-  - Kiểm tra 27/11: `tsc -b`, lint, build qua; test 66/66 qua (thêm test cho accounts, backup, settingsSchema, newPasswordSchema)
-  - Không cần migration mới (dùng sẵn RLS + trigger `profiles_guard`)
+- [ ] Bước 8: Hồ sơ của tôi — **code xong, CHƯA commit, chưa xem trên trình duyệt**
+  - `/me` (mọi người đã đăng nhập): đổi tên hiển thị (trigger `profiles_guard` chỉ cho đổi `full_name`), đổi mật khẩu,
+    và "vị trí của tôi trong cây" (đời, dòng tổ tiên, cha mẹ, anh chị em, vợ/chồng, con, số hậu duệ; nút "Xem trên cây")
+  - Chưa gắn `member_id` (hoặc người đó đã bị xóa) → hướng dẫn nhờ admin gắn ở `/settings?tab=accounts`
+  - Hàm thuần `profile/position.ts` + test; trang `/demo/me` (thêm `?unlinked=1` để xem trường hợp chưa gắn)
+  - Kiểm tra: `tsc -b`, lint, build qua; test 71/71 qua
 
 ## Bước tiếp theo
-1. Xem `/demo/settings` trên trình duyệt (`npm run dev`): 3 tab, điện thoại (bảng chuyển thành thẻ), tải file sao lưu
-2. Commit "Bước 7: cài đặt & phân quyền ..."
-3. Bước 8: Hồ sơ của tôi (`MyProfilePage`: xem vị trí của mình trong cây, đổi tên hiển thị)
+1. Xem `/demo/settings` và `/demo/me` trên trình duyệt (`npm run dev`), cả màn hình điện thoại
+2. Commit "Bước 8: hồ sơ của tôi"
+3. Kết nối Supabase thật và thử toàn bộ luồng (xem mục "Còn lại")
 
 ## Còn lại (màn hình/chức năng)
-- [ ] Hồ sơ của tôi (Bước 8)
 - [ ] Kết nối project Supabase thật: `supabase link`, push migration, thử luồng đăng ký (tài khoản đầu tiên = admin)
 - [ ] Supabase Auth → URL Configuration: thêm `<domain>/reset-password` vào Redirect URLs (cả localhost khi dev)
 - [ ] Supabase Auth → SMTP: cấu hình SMTP riêng; email mặc định của Supabase giới hạn rất thấp và có thể chỉ gửi được tới địa chỉ trong team project

@@ -25,7 +25,7 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
   - `auth/` đăng nhập/đăng ký, `/reset-password` · `dashboard/` thống kê + cây · `members/` quản lý thành viên (admin)
   - `settings/` cài đặt & phân quyền (admin): tab hiển thị, tài khoản, sao lưu JSON; hàm thuần ở `accounts.ts`, `backup.ts`
   - `tree/` lõi cây dùng chung: `model.ts` (hàm thuần), `layout.ts` (dagre), `useFamilyData.ts`, Avatar
-  - `profile/` : đang là trang tạm `ComingSoon`
+  - `profile/` hồ sơ của tôi (`/me`): đổi tên/mật khẩu, vị trí trong cây (`position.ts` hàm thuần)
 - `src/lib/` : `supabase.ts` (client), `queryClient.ts`, `dbErrors.ts` (dịch lỗi DB sang tiếng Việt)
 - `src/types/database.ts` : kiểu sinh từ Supabase (không sửa tay) · `src/types/db.ts` : alias dùng trong app
 - `supabase/migrations/` : schema, RLS, grant
@@ -57,7 +57,7 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
 - Ảnh đại diện: thu nhỏ còn 512px trước khi tải lên, bucket private, xem qua signed URL
 - Không tự tạo/mời tài khoản (cần service_role): người thân tự đăng ký, admin duyệt ở `/settings?tab=accounts`
 - Quên mật khẩu: admin bấm gửi email đặt lại (`resetPasswordForEmail`), link mở `/reset-password` (ngoài RequireAuth)
-- Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members`, `/demo/settings` (dữ liệu mẫu, không cần đăng nhập)
+- Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members`, `/demo/settings`, `/demo/me` (dữ liệu mẫu, không cần đăng nhập)
 
 ## Cách làm việc
 - Làm theo từng "Bước" (xem `TODO.md`), mỗi lượt một màn hình/chức năng
