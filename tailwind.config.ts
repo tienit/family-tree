@@ -1,0 +1,126 @@
+import forms from '@tailwindcss/forms'
+import type { Config } from 'tailwindcss'
+
+// Theme chép từ <script id="tailwind-config"> trong các file HTML của Stitch
+// (../stitch/screens/*.html) để class trong HTML dùng lại được nguyên vẹn.
+// Bảng token đầy đủ và ý nghĩa: ../stitch/DESIGN.md
+const font = ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#006d31',
+        'on-primary': '#ffffff',
+        'primary-container': '#22b55a',
+        'on-primary-container': '#003f19',
+        'primary-fixed': '#77fd98',
+        'primary-fixed-dim': '#58e07f',
+        'on-primary-fixed': '#00210a',
+        'on-primary-fixed-variant': '#005323',
+        'inverse-primary': '#58e07f',
+        'surface-tint': '#006d31',
+
+        secondary: '#604db7',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#a391ff',
+        'on-secondary-container': '#38218d',
+        'secondary-fixed': '#e6deff',
+        'secondary-fixed-dim': '#cabeff',
+        'on-secondary-fixed': '#1c0062',
+        'on-secondary-fixed-variant': '#48349d',
+
+        tertiary: '#006399',
+        'on-tertiary': '#ffffff',
+        'tertiary-container': '#00a6fc',
+        'on-tertiary-container': '#00385a',
+        'tertiary-fixed': '#cde5ff',
+        'tertiary-fixed-dim': '#95ccff',
+        'on-tertiary-fixed': '#001d32',
+        'on-tertiary-fixed-variant': '#004a75',
+
+        error: '#ba1a1a',
+        'on-error': '#ffffff',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+
+        background: '#f8fafb',
+        'on-background': '#191c1d',
+        surface: '#f8fafb',
+        'surface-dim': '#d8dadb',
+        'surface-bright': '#f8fafb',
+        'surface-variant': '#e1e3e4',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f2f4f5',
+        'surface-container': '#eceeef',
+        'surface-container-high': '#e6e8e9',
+        'surface-container-highest': '#e1e3e4',
+        'on-surface': '#191c1d',
+        'on-surface-variant': '#3d4a3e',
+        'inverse-surface': '#2e3132',
+        'inverse-on-surface': '#eff1f2',
+        outline: '#6d7b6d',
+        'outline-variant': '#bccaba',
+
+        // Màu trạng thái trong DESIGN.md (thẻ "Đó là bạn", "Đã mất", vợ/chồng cũ, cài đặt nhanh)
+        self: '#e84142',
+        ex: '#111111',
+        amber: '#ffa801',
+        connector: '#1e272e',
+      },
+      borderRadius: {
+        DEFAULT: '0.25rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        full: '9999px',
+      },
+      spacing: {
+        'space-xs': '0.25rem',
+        'space-sm': '0.5rem',
+        'space-md': '1rem',
+        'space-lg': '1.5rem',
+        'space-xl': '2.5rem',
+        gutter: '1.25rem',
+        margin: '1.5rem',
+      },
+      fontFamily: {
+        sans: font,
+        'headline-lg': font,
+        'headline-lg-mobile': font,
+        'headline-md': font,
+        'headline-sm': font,
+        'title-lg': font,
+        'title-md': font,
+        'title-sm': font,
+        'body-lg': font,
+        'body-md': font,
+        'body-sm': font,
+        'label-lg': font,
+        'label-md': font,
+        'label-sm': font,
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '700' }],
+      },
+      boxShadow: {
+        card: '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'card-hover': '0 8px 20px rgba(0, 0, 0, 0.08)',
+      },
+    },
+  },
+  plugins: [forms],
+} satisfies Config
