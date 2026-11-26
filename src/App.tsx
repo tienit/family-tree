@@ -4,13 +4,13 @@ import { RequireAuth } from './auth/RequireAuth'
 import { AppShell } from './components/layout/AppShell'
 import { Splash } from './components/layout/CenteredCard'
 import AuthPage from './features/auth/AuthPage'
-import MembersPage from './features/members/MembersPage'
 import NotFoundPage from './features/NotFoundPage'
 import MyProfilePage from './features/profile/MyProfilePage'
 import SettingsPage from './features/settings/SettingsPage'
 
 // Trang cây (React Flow + dagre) khá nặng: tải riêng khi cần để trang đăng nhập mở nhanh.
 const lazyDashboard = () => import('./features/dashboard/DashboardPage').then((m) => ({ Component: m.default }))
+const lazyMembers = () => import('./features/members/MembersPage').then((m) => ({ Component: m.default }))
 
 // Trang trong khung AppShell: phải đăng nhập + đã được duyệt (RequireAuth).
 const shellRoutes: RouteObject[] = [
@@ -18,7 +18,7 @@ const shellRoutes: RouteObject[] = [
   { path: 'me', element: <MyProfilePage /> },
   { path: 'settings', element: <SettingsPage /> },
   // Chỉ admin
-  { element: <RequireAdmin />, children: [{ path: 'members', element: <MembersPage /> }] },
+  { element: <RequireAdmin />, children: [{ path: 'members', lazy: lazyMembers }] },
 ]
 
 const routes: RouteObject[] = [
@@ -39,6 +39,11 @@ if (import.meta.env.DEV) {
     path: '/demo',
     hydrateFallbackElement: <Splash />,
     lazy: () => import('./features/DemoTreePage').then((m) => ({ Component: m.default })),
+  })
+  routes.push({
+    path: '/demo/members',
+    hydrateFallbackElement: <Splash />,
+    lazy: () => import('./features/DemoMembersPage').then((m) => ({ Component: m.default })),
   })
 }
 

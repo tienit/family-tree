@@ -214,6 +214,69 @@ export function listBranches(graph: FamilyGraph): Branch[] {
   return out
 }
 
+/** Mọi vợ/chồng của một người (kể cả hôn nhân giữa hai người cùng trong họ), sắp theo thứ tự cưới. */
+export function spousesOf(graph: FamilyGraph, memberId: number): SpouseLink[] {
+  const out: SpouseLink[] = []
+  const unit = graph.units.get(graph.unitOf.get(memberId) ?? '')
+  if (unit) {
+    if (unit.primary.id === memberId) out.push(...unit.spouses)
+    else {
+      const link = unit.spouses.find((s) => s.member.id === memberId)
+      if (link) out.push({ member: unit.primary, marriage: link.marriage })
+    }
+  }
+  for (const c of graph.crossMarriages) {
+    const other = c.marriage.husband_id === memberId ? c.marriage.wife_id : c.marriage.wife_id === memberId ? c.marriage.husband_id : null
+    if (other != null) out.push({ member: graph.members.get(other)!, marriage: c.marriage })
+  }
+  return out.sort((a, b) => a.marriage.spouse_order - b.marriage.spouse_order || a.marriage.id - b.marriage.id)
+}
+
+/** Người "chờ xếp nhánh": chưa có cha mẹ, vợ chồng hay con trong cây. */
+export function unassignedMemberIds(graph: FamilyGraph): Set<number> {
+  const linked = new Set<number>()
+  for (const m of graph.members.values()) {
+    for (const p of [m.father_id, m.mother_id]) {
+      if (p != null && graph.members.has(p)) {
+        linked.add(p)
+        linked.add(m.id)
+      }
+    }
+  }
+  for (const u of graph.units.values()) {
+    if (u.spouses.length) {
+      linked.add(u.primary.id)
+      for (const s of u.spouses) linked.add(s.member.id)
+    }
+  }
+  for (const c of graph.crossMarriages) {
+    linked.add(c.marriage.husband_id)
+    linked.add(c.marriage.wife_id)
+  }
+  return new Set([...graph.members.keys()].filter((id) => !linked.has(id)))
+}
+
+/** Mọi con cháu (theo cha HOẶC mẹ) của một người – dùng để không cho chọn con cháu làm cha/mẹ. */
+export function memberDescendantIds(members: Iterable<Member>, memberId: number): Set<number> {
+  const childrenOf = new Map<number, number[]>()
+  for (const m of members) {
+    for (const p of [m.father_id, m.mother_id]) {
+      if (p == null) continue
+      if (!childrenOf.has(p)) childrenOf.set(p, [])
+      childrenOf.get(p)!.push(m.id)
+    }
+  }
+  const out = new Set<number>()
+  const stack = [...(childrenOf.get(memberId) ?? [])]
+  while (stack.length) {
+    const id = stack.pop()!
+    if (out.has(id) || id === memberId) continue
+    out.add(id)
+    stack.push(...(childrenOf.get(id) ?? []))
+  }
+  return out
+}
+
 /** Chuẩn hóa để tìm tên tiếng Việt không dấu: "Nguyễn Đức" → "nguyen duc". */
 export function normalizeVi(s: string) {
   return s

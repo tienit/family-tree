@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { AvatarProvider } from '../tree/AvatarProvider'
 import type { ViewMode } from '../tree/layout'
 import { MemberDetailDrawer } from '../tree/MemberDetailDrawer'
 import { buildFamilyGraph, generationStats } from '../tree/model'
@@ -38,6 +39,7 @@ export function FamilyTreeView({ data, selfMemberId, isAdmin, searchQuery, onCle
   }
 
   return (
+    <AvatarProvider members={data.members}>
     <div className="flex flex-col gap-6">
       <GenerationStats overall={stats.overall} byGeneration={stats.byGeneration} />
       <TreeCanvas
@@ -65,5 +67,6 @@ export function FamilyTreeView({ data, selfMemberId, isAdmin, searchQuery, onCle
         onEdit={onEditMember}
       />
     </div>
+    </AvatarProvider>
   )
 }

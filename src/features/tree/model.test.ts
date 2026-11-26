@@ -8,8 +8,11 @@ import {
   generationStats,
   lineageUnitIds,
   listBranches,
+  memberDescendantIds,
   normalizeVi,
   searchMembers,
+  spousesOf,
+  unassignedMemberIds,
   unitIdFor,
 } from './model'
 
@@ -95,6 +98,23 @@ describe('lọc cây', () => {
 
   it('các nhánh = con của cụ tổ', () => {
     expect(listBranches(g).map((b) => b.label)).toEqual(['Nguyễn Văn Đức', 'Nguyễn Thị Hiền', 'Nguyễn Văn Tâm'])
+  })
+})
+
+describe('quan hệ cho trang quản lý', () => {
+  it('vợ/chồng: chủ unit thấy các vợ; dâu thấy chồng', () => {
+    expect(spousesOf(g, 3).map((s) => s.member.id)).toEqual([6, 7])
+    expect(spousesOf(g, 7).map((s) => s.member.id)).toEqual([3])
+    expect(spousesOf(g, 12)).toEqual([])
+  })
+  it('con cháu theo cả cha lẫn mẹ', () => {
+    expect([...memberDescendantIds(g.members.values(), 3)].sort((a, b) => a - b)).toEqual([11, 12, 13, 18, 19, 20, 21])
+    expect([...memberDescendantIds(g.members.values(), 6)].sort((a, b) => a - b)).toEqual([11, 12, 18, 19, 21])
+  })
+  it('người chưa xếp nhánh', () => {
+    expect(unassignedMemberIds(g).size).toBe(0)
+    const extra = buildFamilyGraph([...demoMembers, { ...demoMembers[0], id: 99, full_name: 'Lẻ loi', father_id: null }], demoMarriages)
+    expect([...unassignedMemberIds(extra)]).toEqual([99])
   })
 })
 
