@@ -5,7 +5,7 @@ export default function MyProfilePage() {
     <ComingSoon
       title="Hồ sơ của tôi"
       icon="person"
-      note="Xem thông tin của bạn trong cây và đổi tên hiển thị, làm ở bước 7."
+      note="Xem thông tin của bạn trong cây và đổi tên hiển thị, làm ở bước tiếp theo."
     />
   )
 }

@@ -22,9 +22,10 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
 - `src/components/layout/` : AppShell, Sidebar, TopHeader, `navItems.ts` (menu, `adminOnly`)
 - `src/components/ui/` : component dùng chung (Button, Badge, Drawer, Toast, ConfirmDialog, TextField, SelectField…)
 - `src/features/<tên>/` : mỗi màn hình một thư mục
-  - `auth/` đăng nhập/đăng ký · `dashboard/` thống kê + cây · `members/` quản lý thành viên (admin)
+  - `auth/` đăng nhập/đăng ký, `/reset-password` · `dashboard/` thống kê + cây · `members/` quản lý thành viên (admin)
+  - `settings/` cài đặt & phân quyền (admin): tab hiển thị, tài khoản, sao lưu JSON; hàm thuần ở `accounts.ts`, `backup.ts`
   - `tree/` lõi cây dùng chung: `model.ts` (hàm thuần), `layout.ts` (dagre), `useFamilyData.ts`, Avatar
-  - `profile/`, `settings/` : đang là trang tạm `ComingSoon`
+  - `profile/` : đang là trang tạm `ComingSoon`
 - `src/lib/` : `supabase.ts` (client), `queryClient.ts`, `dbErrors.ts` (dịch lỗi DB sang tiếng Việt)
 - `src/types/database.ts` : kiểu sinh từ Supabase (không sửa tay) · `src/types/db.ts` : alias dùng trong app
 - `supabase/migrations/` : schema, RLS, grant
@@ -54,7 +55,9 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
 - Vợ/chồng từ ngoài vào được gom với người trong họ thành "đơn vị gia đình"; dâu/rể lấy đời theo người trong họ
 - Layout dagre tắt bước tối ưu thứ tự để giữ đúng thứ tự anh/chị/em
 - Ảnh đại diện: thu nhỏ còn 512px trước khi tải lên, bucket private, xem qua signed URL
-- Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members` (dữ liệu mẫu, không cần đăng nhập)
+- Không tự tạo/mời tài khoản (cần service_role): người thân tự đăng ký, admin duyệt ở `/settings?tab=accounts`
+- Quên mật khẩu: admin bấm gửi email đặt lại (`resetPasswordForEmail`), link mở `/reset-password` (ngoài RequireAuth)
+- Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members`, `/demo/settings` (dữ liệu mẫu, không cần đăng nhập)
 
 ## Cách làm việc
 - Làm theo từng "Bước" (xem `TODO.md`), mỗi lượt một màn hình/chức năng

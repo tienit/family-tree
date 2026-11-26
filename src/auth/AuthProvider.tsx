@@ -27,6 +27,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Xóa dữ liệu của tài khoản cũ để người đăng nhập sau không thấy.
         queryClient.clear()
       }
+      // Link "đặt lại mật khẩu" lỡ mở trang khác (vd /reset-password chưa có trong Redirect URLs của Supabase,
+      // Supabase quay về Site URL): chuyển sang trang đặt mật khẩu. Phiên đã lưu trong trình duyệt nên tải lại vẫn còn.
+      if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/reset-password') {
+        window.location.replace('/reset-password')
+      }
     })
     return () => data.subscription.unsubscribe()
   }, [queryClient])

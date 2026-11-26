@@ -27,5 +27,17 @@ export const signUpSchema = z
     path: ['confirmPassword'],
   })
 
+/** Trang /reset-password: đặt mật khẩu mới sau khi bấm link trong email. */
+export const newPasswordSchema = z
+  .object({
+    password: z.string().min(MIN_PASSWORD, { error: `Mật khẩu cần ít nhất ${MIN_PASSWORD} ký tự` }),
+    confirmPassword: z.string(),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    error: 'Mật khẩu nhập lại không khớp',
+    path: ['confirmPassword'],
+  })
+
 export type SignInValues = z.infer<typeof signInSchema>
 export type SignUpValues = z.infer<typeof signUpSchema>
+export type NewPasswordValues = z.infer<typeof newPasswordSchema>

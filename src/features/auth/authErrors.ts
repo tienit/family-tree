@@ -12,6 +12,9 @@ const messages: Record<string, string> = {
   over_request_rate_limit: 'Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.',
   over_email_send_rate_limit: 'Đã gửi quá nhiều email. Hãy đợi một lát rồi thử lại.',
   user_banned: 'Tài khoản này đã bị chặn đăng nhập.',
+  same_password: 'Mật khẩu mới phải khác mật khẩu cũ.',
+  session_not_found: 'Phiên đặt lại mật khẩu đã hết hạn. Hãy nhờ quản trị viên gửi lại email.',
+  user_not_found: 'Không tìm thấy tài khoản với email này.',
 }
 
 export function authErrorMessage(error: unknown): string {
