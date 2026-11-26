@@ -1,18 +1,11 @@
 import { NavLink } from 'react-router'
 import { Icon } from '../ui/Icon'
+import { TreeLogo } from './CenteredCard'
 import type { NavItem } from './navItems'
 
 type SidebarProps = {
   items: NavItem[]
   onLogout?: () => void
-}
-
-function TreeLogo({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2L6.5 9.5H10L5 16H9.5V21H14.5V16H19L14 9.5H17.5L12 2Z" />
-    </svg>
-  )
 }
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>

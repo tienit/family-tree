@@ -1,4 +1,6 @@
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router'
+import { RequireAdmin } from './auth/RequireAdmin'
+import { RequireAuth } from './auth/RequireAuth'
 import { AppShell } from './components/layout/AppShell'
 import AuthPage from './features/auth/AuthPage'
 import DashboardPage from './features/dashboard/DashboardPage'
@@ -8,13 +10,13 @@ import MyProfilePage from './features/profile/MyProfilePage'
 import SettingsPage from './features/settings/SettingsPage'
 import UiKitPage from './features/UiKitPage'
 
-// Bước 4 sẽ bọc nhóm route trong AppShell bằng RequireAuth (phải đăng nhập)
-// và /members bằng RequireAdmin (chỉ admin).
+// Trang trong khung AppShell: phải đăng nhập + đã được duyệt (RequireAuth).
 const shellRoutes: RouteObject[] = [
   { index: true, element: <DashboardPage /> },
-  { path: 'members', element: <MembersPage /> },
   { path: 'me', element: <MyProfilePage /> },
   { path: 'settings', element: <SettingsPage /> },
+  // Chỉ admin
+  { element: <RequireAdmin />, children: [{ path: 'members', element: <MembersPage /> }] },
 ]
 
 if (import.meta.env.DEV) {
@@ -23,7 +25,11 @@ if (import.meta.env.DEV) {
 
 const router = createBrowserRouter([
   { path: '/login', element: <AuthPage /> },
-  { path: '/', element: <AppShell />, children: shellRoutes },
+  {
+    path: '/',
+    element: <RequireAuth />,
+    children: [{ element: <AppShell />, children: shellRoutes }],
+  },
   { path: '*', element: <NotFoundPage /> },
 ])
 
