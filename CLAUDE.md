@@ -57,6 +57,11 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
 - Ảnh đại diện: thu nhỏ còn 512px trước khi tải lên, bucket private, xem qua signed URL
 - Không tự tạo/mời tài khoản (cần service_role): người thân tự đăng ký, admin duyệt ở `/settings?tab=accounts`
 - Quên mật khẩu: admin bấm gửi email đặt lại (`resetPasswordForEmail`), link mở `/reset-password` (ngoài RequireAuth)
+- Biến `VITE_*` được Vite **nhúng lúc build**: thêm/sửa biến trên Vercel phải redeploy (bỏ build cache) mới có tác dụng. Thiếu biến thì `lib/supabase.ts` ném lỗi, app trắng màn hình
+- Kiểm tra bản deploy: tải `index-*.js` từ domain, bundle phải chứa `bwilqqusbgmwvovbyjgh.supabase.co` (không chứa `sb_secret_`/`service_role`)
+- **Không đăng ký tài khoản thử trên project Supabase thật**: người đầu tiên tự thành admin. Muốn thử trigger/RLS thì chạy khối SQL `do $$ ... raise exception ... $$` để luôn rollback
+- Hạ tầng: Supabase project `family-tree` (ref `bwilqqusbgmwvovbyjgh`), GitHub `tienit/family-tree` (public, nhánh `main`), Vercel `family-tree-blue-three.vercel.app`; connector Vercel không dùng được (403) nên deploy/biến môi trường làm tay
+- Git trên máy này cần `http.sslBackend=schannel` (đã đặt trong cấu hình riêng của repo) nếu không báo lỗi chứng chỉ SSL; không có `gh`
 - Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members`, `/demo/settings`, `/demo/me` (dữ liệu mẫu, không cần đăng nhập)
 
 ## Cách làm việc
