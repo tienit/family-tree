@@ -60,6 +60,9 @@ Người dùng đăng ký → chờ admin duyệt mới vào được app. Tài 
 - Biến `VITE_*` được Vite **nhúng lúc build**: thêm/sửa biến trên Vercel phải redeploy (bỏ build cache) mới có tác dụng. Thiếu biến thì `lib/supabase.ts` ném lỗi, app trắng màn hình
 - Kiểm tra bản deploy: tải `index-*.js` từ domain, bundle phải chứa `bwilqqusbgmwvovbyjgh.supabase.co` (không chứa `sb_secret_`/`service_role`)
 - **Không đăng ký tài khoản thử trên project Supabase thật**: người đầu tiên tự thành admin. Muốn thử trigger/RLS thì chạy khối SQL `do $$ ... raise exception ... $$` để luôn rollback
+- Repo là **public**: không ghi mật khẩu, email cá nhân hay key bí mật vào bất kỳ file nào (kể cả TODO.md, CLAUDE.md, commit message)
+- Tạo tài khoản/nạp dữ liệu trên DB thật khi cần (đã làm một lần): chạy SQL qua Supabase MCP. Tạo user = insert `auth.users` (mật khẩu `extensions.crypt(..., extensions.gen_salt('bf'))`, `email_confirmed_at = now()`, các cột `*_token`/`email_change`/`phone_change` đặt `''` không để null) + một dòng `auth.identities` (`provider='email'`, `provider_id = id::text`); trigger `handle_new_user` tự tạo `profiles`. Dữ liệu nhiều dòng: gói trong một câu lệnh (tự rollback nếu lỗi), tạo `members` cha mẹ trước con, dâu/rể gán `generation` bằng đời của người phối ngẫu; `generation` của con do trigger tự tính
+- DB thật đang có dữ liệu mẫu hư cấu (51 người "Dòng họ Nguyễn Đình"), xóa trước khi nhập dòng họ thật; dữ liệu này chưa lưu trong repo
 - Hạ tầng: Supabase project `family-tree` (ref `bwilqqusbgmwvovbyjgh`), GitHub `tienit/family-tree` (public, nhánh `main`), Vercel `family-tree-blue-three.vercel.app`; connector Vercel không dùng được (403) nên deploy/biến môi trường làm tay
 - Git trên máy này cần `http.sslBackend=schannel` (đã đặt trong cấu hình riêng của repo) nếu không báo lỗi chứng chỉ SSL; không có `gh`
 - Route chỉ có khi dev: `/ui` (bộ component), `/demo`, `/demo/members`, `/demo/settings`, `/demo/me` (dữ liệu mẫu, không cần đăng nhập)
